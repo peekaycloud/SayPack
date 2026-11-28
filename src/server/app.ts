@@ -9,7 +9,7 @@ import { DB_PATH, PHOTO_ROOT } from "@/storage/paths";
 // One connection per process; kept on globalThis so dev hot reloads don't open more.
 const globalForDb = globalThis as unknown as { saypackDb?: Db; saypackPhotos?: PhotoStore; saypackAi?: AiProvider };
 
-/** Mock unless SAYPACK_AI_PROVIDER=gemini and GEMINI_API_KEY are set. */
+/** Mock unless SAYPACK_AI_PROVIDER=openai and OPENAI_API_KEY are set. */
 export function aiProvider(): AiProvider {
   globalForDb.saypackAi ??= createProvider();
   return globalForDb.saypackAi;

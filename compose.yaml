@@ -10,7 +10,7 @@ services:
     image: saypack:local
     restart: unless-stopped
     # No ports: only Caddy, on the same Compose network, can reach the app (as app:3000).
-    # Optional settings (e.g. SAYPACK_AI_PROVIDER=gemini and GEMINI_API_KEY).
+    # Optional settings (e.g. SAYPACK_AI_PROVIDER=openai, OPENAI_API_KEY, OPENAI_BASE_URL).
     # Read when the container starts, never baked into the image.
     env_file:
       - path: .env.docker

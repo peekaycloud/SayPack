@@ -1,7 +1,7 @@
 import type { AiProvider, AssessInput, Assessment, InterpretInput, InterpretResult, Interpretation } from "@/domain/ai";
 
 /**
- * Free stand-in for Gemini during development and tests. It understands typed commands:
+ * Free stand-in for the OpenAI-compatible provider during development and tests. It understands typed commands:
  *   "Blue vase, box A, fragile, no visible damage"   record an item
  *   "move blue vase to box B"                         move an item
  *   "condition blue vase: wear, chip on base"         record condition

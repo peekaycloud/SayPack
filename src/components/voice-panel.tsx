@@ -238,7 +238,7 @@ export function VoicePanel({
         </h2>
         {status && (
           <span className="text-xs text-muted">
-            {status.provider === "mock" ? "Practice mode" : `Gemini · S$${status.remainingSgd.toFixed(2)} left`}
+            {status.provider === "mock" ? "Practice mode" : `OpenAI · S$${status.remainingSgd.toFixed(2)} left`}
           </span>
         )}
         <label className="ml-auto flex items-center gap-1 text-xs">
@@ -356,8 +356,9 @@ export function VoicePanel({
       )}
 
       <p className="text-xs text-muted">
-        Voice clips and typed commands are sent to Google Gemini to interpret. Spoken yes/no answers use the
-        browser&apos;s speech recognition, which may also send audio to Google. Nothing is saved until you confirm.
+        Voice clips are transcribed, then the transcript and typed commands are sent to the configured
+        OpenAI-compatible API. Spoken yes/no answers use the browser&apos;s speech recognition, which may also send
+        audio to Google. Nothing is saved until you confirm.
       </p>
     </section>
   );

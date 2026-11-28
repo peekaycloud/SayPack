@@ -25,7 +25,7 @@ You will need two or three small JPEG/PNG photos on the phone or computer.
 - [ ] Add mover as Mover a second time. **Expect:** "This user already has that role in the move."
 - [ ] **New user:** create `temp@example.com`, then **Deactivate** it. **Expect:** a "Deactivated" badge. Try to sign in as `temp` in another window. **Expect:** sign-in refused.
 - [ ] Look at your own admin row. **Expect:** no Deactivate button (you cannot lock yourself out).
-- [ ] **AI usage card** shows `Gemini · gemini-3.5-flash-lite`, S$0 used of S$5.00, 0 requests.
+- [ ] **AI usage card** shows `OpenAI · gpt-5.4-mini`, S$0 used of S$5.00, 0 requests. With the default mock provider it shows **Mock (no charges)** instead.
 
 ## 2. Rooms, boxes and manual inventory (Mover)
 
@@ -85,11 +85,11 @@ Sign in as mover → **Your moves** → **Pack**.
 - [ ] As mover, the Pack screen shows **⛔ Whole move on hold**. Try **Mark packed** on an item and **Seal box**. **Expect:** both refused.
 - [ ] As reviewer, **Release whole-move hold** with a reason. **Expect:** "Hold released."; mover can continue.
 
-## 8. Voice with Gemini (Mover, on the phone)
+## 8. Voice with OpenAI (Mover, on the phone)
 
-Each command makes a real Gemini call (a fraction of a cent). Select box A first.
+Needs `SAYPACK_AI_PROVIDER=openai` and `OPENAI_API_KEY`. Each command makes a real API call (a fraction of a cent). Select box A first.
 
-- [ ] Panel shows **Gemini · S$… left**. Leave **Spoken replies** ticked.
+- [ ] Panel shows **OpenAI · S$… left**. Leave **Spoken replies** ticked.
 - [ ] Tap **🎤 Tap to speak** and say "Green glass bowl, fragile, no visible damage", then tap to send. **Expect:** "Thinking…", then a readback spoken aloud ("Record Green glass bowl, fragile, box A, no visible damage. Say yes or no.").
 - [ ] Say **"yes"**. **Expect:** "Saved: Green glass bowl in box A." spoken; the item appears in the inventory.
 - [ ] Say "Wooden chopping board" and answer **"no"**. **Expect:** "Cancelled. Nothing was saved."
@@ -107,7 +107,7 @@ Each command makes a real Gemini call (a fraction of a cent). Select box A first
 
 ## 8b. AI photo check (Mover, on the phone)
 
-Each photo check is a real Gemini call (about S$0.001).
+Each photo check is a real API call (about S$0.001, depending on the model and photo size).
 
 - [ ] Say "There's a crack on the green glass bowl" → **yes**. **Expect:** "Saved… Please take a photo." and a **Take a photo of the damage** button under it.
 - [ ] Photograph something actually damaged (a chipped mug, a cracked case). **Expect:** "Checking the photo with AI…", then a card **AI: damage visible** with a one-line summary, read aloud, ending "A reviewer will decide."
@@ -128,7 +128,7 @@ Each photo check is a real Gemini call (about S$0.001).
 - [ ] Try a negative allowance or a rate of `10`. **Expect:** refused.
 - [ ] Set the allowance back to `5` and the rate to the current USD→SGD rate. **Expect:** voice available again.
 
-## 10. Practice mode (optional, no Gemini)
+## 10. Practice mode (optional, no live model)
 
 In `.env.local` set `SAYPACK_AI_PROVIDER=mock`, restart the app.
 
@@ -139,7 +139,7 @@ In `.env.local` set `SAYPACK_AI_PROVIDER=mock`, restart the app.
 - [ ] Type `simulate timeout`. **Expect:** after 30 s, "No answer from the assistant…"; admin card shows 1 "outcome unknown".
 - [ ] Report damage with the text `simulate unclear` and add any photo. **Expect:** "Simulated check: … too unclear" plus a retake request. With `simulate no damage`: "no damage visible". Anything else: "damage visible".
 
-Set `SAYPACK_AI_PROVIDER=gemini` again and restart when done.
+Set `SAYPACK_AI_PROVIDER=openai` again and restart when done.
 
 ## 11. Connection loss and duplicates (Mover)
 
@@ -160,5 +160,5 @@ Set `SAYPACK_AI_PROVIDER=gemini` again and restart when done.
 npm test          # domain tests
 npm run typecheck
 npm run lint
-npm run gemini-check -- "Blue vase, box A, fragile, no visible damage"   # one real Gemini call, outside the app's allowance
+npm run openai-check -- "Blue vase, box A, fragile, no visible damage"   # one real API call, outside the app's allowance
 ```

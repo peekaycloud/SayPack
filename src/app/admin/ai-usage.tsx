@@ -40,7 +40,7 @@ export function AiUsageCard() {
           AI usage
         </h2>
         <Badge tone={usage.provider === "mock" ? "neutral" : "ok"}>
-          {usage.provider === "mock" ? "Mock (no charges)" : `Gemini · ${usage.model}`}
+          {usage.provider === "mock" ? "Mock (no charges)" : `OpenAI · ${usage.model}`}
         </Badge>
         {usage.exhausted && <Badge tone="danger">Allowance used up</Badge>}
         {usage.breakerOpenUntil && <Badge tone="warn">Paused until {formatTime(usage.breakerOpenUntil)}</Badge>}
@@ -76,8 +76,8 @@ export function AiUsageCard() {
         </dd>
       </dl>
       <p className="text-xs text-muted">
-        An estimate kept by SayPack, not a billing cap enforced by Google. Prices are in USD and converted at the rate below;
-        check both against your Google billing.
+        An estimate kept by SayPack, not a billing cap at the API provider. Prices are in USD and converted at the rate below;
+        check both against your provider&apos;s billing.
       </p>
 
       <form onSubmit={submit} className="grid grid-cols-2 gap-2" key={usage.updatedAt}>

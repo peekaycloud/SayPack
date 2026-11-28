@@ -14,7 +14,7 @@
     "backup": "tsx scripts/backup.ts",
     "restore": "tsx scripts/restore.ts",
     "sweep-photos": "tsx scripts/sweep-photos.ts",
-    "gemini-check": "tsx --env-file-if-exists=.env.local scripts/gemini-check.ts"
+    "openai-check": "tsx --env-file-if-exists=.env.local scripts/openai-check.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",

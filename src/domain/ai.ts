@@ -120,7 +120,7 @@ export type InterpretResult =
   /** No answer (timeout, network): the call may or may not have been billed. */
   | { kind: "unknown"; reason: string };
 
-/** Provider adapter. Swappable: Gemini in production, a mock in development and tests. */
+/** Provider adapter. Swappable: an OpenAI-compatible API in production, a mock in development and tests. */
 export interface AiProvider {
   readonly name: string;
   readonly model: string;
@@ -141,7 +141,23 @@ export interface ModelPricing {
   version: string;
 }
 
+/**
+ * Voice clips are transcribed before the chat call. The budget formula prices that
+ * audio as tokens at AUDIO_TOKENS_PER_SECOND, so a per-minute transcription rate
+ * is stored as USD per 1M of those tokens.
+ */
+export const AUDIO_TOKENS_PER_SECOND = 32;
+/** gpt-transcribe, developers.openai.com/api/docs/pricing as read 2026-11-28. */
+export const TRANSCRIBE_USD_PER_MINUTE = 0.0045;
+const TRANSCRIBE_AUDIO_USD = (TRANSCRIBE_USD_PER_MINUTE * 1_000_000) / (AUDIO_TOKENS_PER_SECOND * 60);
+const OPENAI_PRICING_VERSION =
+  "developers.openai.com/api/docs/pricing as read 2026-11-28; audio rate is gpt-transcribe at $0.0045/min";
+
 export const MODEL_PRICING: Record<string, ModelPricing> = {
+  "gpt-5.4-mini": { textInputUsd: 0.75, audioInputUsd: TRANSCRIBE_AUDIO_USD, outputUsd: 4.5, version: OPENAI_PRICING_VERSION },
+  "gpt-5.4-nano": { textInputUsd: 0.2, audioInputUsd: TRANSCRIBE_AUDIO_USD, outputUsd: 1.25, version: OPENAI_PRICING_VERSION },
+  "gpt-4.1-mini": { textInputUsd: 0.4, audioInputUsd: TRANSCRIBE_AUDIO_USD, outputUsd: 1.6, version: OPENAI_PRICING_VERSION },
+  "gpt-4o-mini": { textInputUsd: 0.15, audioInputUsd: TRANSCRIBE_AUDIO_USD, outputUsd: 0.6, version: OPENAI_PRICING_VERSION },
   "gemini-3.5-flash-lite": {
     textInputUsd: 0.3,
     audioInputUsd: 0.3,
@@ -157,13 +173,11 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
   mock: { textInputUsd: 0, audioInputUsd: 0, outputUsd: 0, version: "mock" },
 };
 
-export const AUDIO_TOKENS_PER_SECOND = 32;
 export const MAX_OUTPUT_TOKENS = 1024;
 export const MAX_AUDIO_SECONDS = 20;
 /**
- * Worst-case input tokens per photo for the estimate. Gemini bills images at a fixed
- * token count per image or tile depending on the model's media resolution; settling
- * uses the reported count, so this only has to be a safe upper bound.
+ * Worst-case input tokens per photo for the estimate. The provider reports the
+ * real count when the call settles, so this only has to be a safe upper bound.
  */
 export const IMAGE_TOKENS_ESTIMATE = 2500;
 /** Newest damage photos sent per check, plus one baseline photo. */
